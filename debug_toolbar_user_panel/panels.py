@@ -92,5 +92,9 @@ class UserPanel(DebugPanel):
 
         return render_to_string('debug_toolbar_user_panel/panel.html', context)
 
+    def process_request(self, request):
+        if not 'primary_user' in request.session and request.user.is_superuser:
+            request.session['primary_user'] = request.user.id
+
     def process_response(self, request, response):
         self.request = request
