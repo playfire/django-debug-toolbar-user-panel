@@ -3,7 +3,6 @@ from django.conf import settings
 __all__ = []
 
 _DEFAULTS = {
-    'CAS_ADMIN_PREFIX': None,
     'DEBUG_TOOLBAR_USER_DEBUG': False,
     }
 
