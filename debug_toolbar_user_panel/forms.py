@@ -1,6 +1,10 @@
-from django.contrib.auth.models import User
-
 from django import forms
+
+from .utils import get_user_model
+
+
+User = get_user_model()
+
 
 class UserForm(forms.Form):
     val = forms.CharField(label='User.{id,username,email}')
